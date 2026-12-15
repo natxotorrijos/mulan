@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Gran Consejo · Colegio Calasancio</title>
+<link rel="icon" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Nunito+Sans:wght@400;700;800&display=swap">
+<style>
+:root{--rojo:#A8231C;--rojo-o:#7E1A15;--oro:#D9A441;--tinta:#1F1A17;--papel:#FBF6EA;--crema:#F4ECDB;--texto:#3A2F29;--suave:#4A3F36;--linea:#E3D4B4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--papel);color:var(--texto);font-family:'Nunito Sans',Arial,sans-serif;font-size:17px;line-height:1.6}
+h1,h2,h3{font-family:'Cinzel',Georgia,serif;color:var(--tinta);line-height:1.15;margin:0}
+h2{font-size:clamp(28px,4vw,38px);font-weight:800}
+h3{font-size:21px;font-weight:800}
+p{margin:0}
+a{color:var(--rojo)}a:hover{color:var(--rojo-o)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:10;background:var(--tinta);color:var(--crema)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.marca{display:flex;align-items:center;gap:10px;color:var(--crema);text-decoration:none;font-family:'Cinzel',Georgia,serif;font-weight:800;font-size:19px}
+.marca img{width:42px;height:42px;background:var(--crema);border-radius:50%;padding:4px;object-fit:contain}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 18px;font-weight:700;font-size:15px}
+nav a{color:var(--crema);text-decoration:none;display:inline-block;padding:10px 0}
+nav a:hover{color:var(--oro)}
+nav a.dest{color:var(--oro)}
+.menu-btn{display:none;background:none;border:2px solid var(--oro);color:var(--crema);border-radius:8px;padding:8px 14px;font:inherit;font-weight:800;cursor:pointer;min-height:44px}
+@media (max-width:900px){
+.menu-btn{display:block}
+nav{display:none;width:100%;padding-bottom:12px}
+nav.abierto{display:block}
+.bar{flex-wrap:wrap}
+nav ul{flex-direction:column;gap:0}
+}
+.hero{background:var(--rojo);color:var(--crema);text-align:center;padding:72px 0 80px}
+.hero .wrap{display:flex;flex-direction:column;align-items:center;gap:18px;max-width:860px}
+.hero img{width:150px;height:150px;background:var(--crema);border-radius:50%;padding:14px;object-fit:contain;border:4px solid var(--oro)}
+.etq{font-size:14px;letter-spacing:4px;text-transform:uppercase;color:var(--oro);font-weight:800}
+.hero h1{color:#fff;font-size:clamp(42px,7vw,76px);font-weight:800}
+.hero p.intro{font-size:19px;color:#FBEBD0}
+.lema{font-family:'Cinzel',Georgia,serif;font-weight:600;font-size:clamp(19px,2.6vw,24px);color:#fff}
+.botones{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 26px;border-radius:999px;font-weight:800;text-decoration:none}
+.btn-oro{background:var(--oro);color:var(--tinta)}.btn-oro:hover{background:#E6B85C;color:var(--tinta)}
+.btn-linea{border:2px solid var(--crema);color:var(--crema)}.btn-linea:hover{background:var(--crema);color:var(--rojo)}
+section.sec{padding:64px 0;border-bottom:1px solid var(--linea)}
+section.sec:nth-of-type(even){background:var(--crema)}
+.cab{display:flex;flex-direction:column;gap:10px;margin-bottom:28px;max-width:760px}
+.cab .etq{color:var(--rojo)}
+.cab p{font-size:18px;color:var(--suave)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--linea);border-top:4px solid var(--rojo);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.card p{color:var(--suave);font-size:16px}
+blockquote{margin:22px 0 0;padding:18px 22px;background:#fff;border-radius:12px;border:1px solid var(--linea);font-family:'Cinzel',Georgia,serif;font-size:19px;color:var(--tinta)}
+ol.pasos{list-style:none;counter-reset:p;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+ol.pasos li{counter-increment:p;background:#fff;border:1px solid var(--linea);border-radius:12px;padding:22px 22px 22px 74px;position:relative}
+ol.pasos li::before{content:counter(p);position:absolute;left:20px;top:20px;width:40px;height:40px;border-radius:50%;background:var(--rojo);color:#fff;font-family:'Cinzel',Georgia,serif;font-weight:800;font-size:20px;display:grid;place-items:center}
+ol.pasos b{display:block;color:var(--tinta);font-size:18px;margin-bottom:4px}
+.clanes{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.clan{background:var(--tinta);color:var(--crema);border-radius:999px;padding:8px 18px;font-weight:800;font-size:15px}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;align-items:start}
+.letra{background:#fff;border:1px solid var(--linea);border-radius:12px;padding:24px;white-space:pre-line;font-size:16px;line-height:1.55;max-height:520px;overflow:auto}
+.letra strong{font-family:'Cinzel',Georgia,serif;color:var(--rojo)}
+.audio{background:var(--tinta);color:var(--crema);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.audio p{color:#D9C9A8}
+.drive{background:var(--rojo);color:var(--crema);border-radius:16px;padding:32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;margin-bottom:28px}
+.drive h3{color:#fff;font-size:26px}
+.drive p{color:#FBEBD0}
+.rec{text-decoration:none;background:#fff;border:1px solid var(--linea);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:2px}
+.rec b{color:var(--tinta)}.rec span{color:var(--suave);font-size:15px}
+.rec:hover{border-color:var(--oro)}
+footer{background:var(--tinta);color:#D9C9A8;text-align:center;padding:32px 22px;font-size:15px}
+footer img{width:54px;height:54px;background:var(--crema);border-radius:50%;padding:5px;object-fit:contain;display:block;margin:0 auto 10px}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap bar">
+<a class="marca" href="#inicio"><img src="logo.svg" alt="">El Gran Consejo</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" id="menuBtn">Menú</button>
+<nav id="menu" aria-label="Secciones">
+<ul>
+<li><a href="#historia">Historia</a></li>
+<li><a href="#quien">Quién es quién</a></li>
+<li><a href="#cartas">Cartas</a></li>
+<li><a href="#clanes">Clanes</a></li>
+<li><a href="#escape">Escape room</a></li>
+<li><a href="#cancion">Canción</a></li>
+<li><a href="#guardianes">Guardianes</a></li>
+<li><a href="#recursos" class="dest">Recursos</a></li>
+</ul>
+</nav>
+</div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+<div class="wrap">
+<img src="logo.svg" alt="Logo del proyecto El Gran Consejo">
+<p class="etq">Colegio Calasancio · Proyecto de centro</p>
+<h1>El Gran Consejo</h1>
+<p class="intro">Mulan ha vuelto a casa. Su padre ha fundado el Gran Consejo, y todo el cole forma parte de él: cada clase es un clan, y cada carta del Imperio, un reto que resolver juntos.</p>
+<p class="lema">«Juntos llegamos más lejos que cualquier héroe solo»</p>
+<div class="botones">
+<a class="btn btn-oro" href="#escape">Jugar al escape room</a>
+<a class="btn btn-linea" href="#recursos">Ver recursos</a>
+</div>
+</div>
+</section>
+
+<section class="sec" id="historia">
+<div class="wrap">
+<div class="cab">
+<p class="etq">La historia</p>
+<h2>Mulan vuelve a casa</h2>
+<p>Su gran aventura ha terminado, pero su padre, Fa Zhou, sabe que el Imperio tiene problemas que nadie puede resolver solo. Por eso funda el Gran Consejo: un lugar donde niños, jóvenes y maestros piensan juntos para cuidar del Imperio.</p>
+</div>
+<div class="grid">
+<div class="card"><h3>Todo el cole</h3><p>De Infantil a 4.º ESO, a la vez y con la misma historia, durante un trimestre.</p></div>
+<div class="card"><h3>Igualdad</h3><p>Como Mulan, cada uno vale por lo que es y por lo que aporta. Todos cuentan en el Consejo.</p></div>
+<div class="card"><h3>Perseguir los sueños</h3><p>Atreverse, equivocarse y volver a intentarlo. Los retos se superan con valentía y con los demás.</p></div>
+</div>
+<blockquote>Leales · Valientes · Verdaderos</blockquote>
+</div>
+</section>
+
+<section class="sec" id="quien">
+<div class="wrap">
+<div class="cab">
+<p class="etq">Quién es quién</p>
+<h2>Los papeles del Gran Consejo</h2>
+</div>
+<div class="grid">
+<div class="card"><h3>Consejeros</h3><p>Cada alumno y alumna. Forma parte del Gran Consejo y crece con su clan.</p></div>
+<div class="card"><h3>Clanes</h3><p>Cada clase (en Infantil y Primaria, tribus). Recibe las cartas del Imperio y las resuelve en equipo.</p></div>
+<div class="card"><h3>Guardianes del Templo</h3><p>El profesorado. Custodia las cartas, guía al clan sin darle la respuesta y lo hace crecer.</p></div>
+<div class="card"><h3>Mulan</h3><p>Ha vuelto a casa. Envía las cartas, lanza los retos y entrega los nombramientos.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="cartas">
+<div class="wrap">
+<div class="cab">
+<p class="etq">Las cartas del Imperio</p>
+<h2>Cómo avanza el proyecto</h2>
+<p>Las cartas llegan a cada clase como correo de verdad: sobre, sello y lacre. Cada etapa recibe retos a su medida.</p>
+</div>
+<ol class="pasos">
+<li><b>Llega una carta</b>El Imperio plantea al clan un problema o una propuesta.</li>
+<li><b>El clan delibera</b>Investiga, debate y busca una solución entre todos, con su Guardián como guía.</li>
+<li><b>El clan crece</b>Cada carta resuelta le hace subir de nivel en el Gran Consejo.</li>
+</ol>
+</div>
+</section>
+
+<section class="sec" id="clanes">
+<div class="wrap">
+<div class="cab">
+<p class="etq">Los clanes</p>
+<h2>Cada clase, un clan</h2>
+<p>Cada clan elige su nombre y su símbolo, y hace su juramento, adaptado a cada etapa. Juntos forman un solo pueblo.</p>
+</div>
+<div class="clanes" aria-label="Algunos clanes">
+<span class="clan">Clan del Dragón</span><span class="clan">Clan del Loto</span><span class="clan">Clan del Bambú</span><span class="clan">Clan del Fénix</span><span class="clan">Clan de la Grulla</span>
+</div>
+<p style="margin-top:18px;color:var(--suave)">¿Buscáis nombre? En la guía del Guardián hay 100 ideas en cinco categorías.</p>
+</div>
+</section>
+
+<section class="sec" id="escape">
+<div class="wrap">
+<div class="cab">
+<p class="etq">Escape room</p>
+<h2>El Templo sellado</h2>
+<p>Siete sellos, cinco clanes y una Gran Puerta que solo se abre con la palabra de todos. Se juega por equipos en 45 minutos.</p>
+</div>
+<div class="botones" style="justify-content:flex-start">
+<a class="btn btn-oro" href="escape/">Entrar en el Templo</a>
+</div>
+</div>
+</section>
+
+<section class="sec" id="cancion">
+<div class="wrap">
+<div class="cab">
+<p class="etq">El himno</p>
+<h2>El Gran Consejo, la canción</h2>
+<p>Escúchala y apréndete el estribillo con tu clan.</p>
+</div>
+<div class="dos">
+<div class="audio">
+<h3 style="color:var(--crema)">Escuchar</h3>
+<p>Aquí irá el reproductor con la canción cuando esté lista.</p>
+</div>
+<div class="letra"><strong>Estribillo</strong>
+¡Somos el Gran Consejo,
+somos el Calasancio!
+Mil voces, un solo latir,
+juntos llegamos más lejos
+que cualquier héroe al fin.
+Leales, valientes, verdaderos,
+la flor que aprende a crecer,
+¡clanes unidos, un solo pueblo,
+y el Imperio vuelve a florecer!</div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="guardianes">
+<div class="wrap">
+<div class="cab">
+<p class="etq">Para el profesorado</p>
+<h2>Guardianes del Templo</h2>
+<p>El templo es donde se reúne el Gran Consejo y se guardan las cartas. El papel no es nuevo: es lo que ya hacéis, contado dentro de una historia.</p>
+</div>
+<div class="grid">
+<div class="card"><h3>Antes de la carta</h3><p>Prepara la llegada: el sobre, el momento y el misterio.</p></div>
+<div class="card"><h3>Cuando llega</h3><p>Deja que el clan lea, pregunte y se organice. Guía sin dar la respuesta.</p></div>
+<div class="card"><h3>Cuando el clan crece</h3><p>Celebra cada carta resuelta y anota el nuevo nivel.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="recursos">
+<div class="wrap">
+<div class="cab">
+<p class="etq">Recursos</p>
+<h2>Todo el material, en un sitio</h2>
+<p>Documentos, plantillas y archivos para imprimir del proyecto.</p>
+</div>
+<div class="drive">
+<div style="flex:999 1 380px;display:flex;flex-direction:column;gap:6px">
+<h3>Carpeta de Drive</h3>
+<p>«MULAN Y EL GRAN CONSEJO», en la unidad compartida del colegio.</p>
+</div>
+<a class="btn btn-oro" href="https://drive.google.com/drive/folders/1Z5GrjdOuZNAsQAT1lXaaDp4Pru-iKL5T" target="_blank" rel="noopener">Abrir la carpeta</a>
+</div>
+<div class="grid">
+<a class="rec" href="https://drive.google.com/drive/folders/1Z5GrjdOuZNAsQAT1lXaaDp4Pru-iKL5T" target="_blank" rel="noopener"><b>Guía para los Guardianes</b><span>El documento del profesorado</span></a>
+<a class="rec" href="https://drive.google.com/drive/folders/1Z5GrjdOuZNAsQAT1lXaaDp4Pru-iKL5T" target="_blank" rel="noopener"><b>Resumen del proyecto</b><span>Visión general</span></a>
+<a class="rec" href="https://drive.google.com/drive/folders/1Z5GrjdOuZNAsQAT1lXaaDp4Pru-iKL5T" target="_blank" rel="noopener"><b>Dosier para imprimir</b><span>10 páginas A4</span></a>
+<a class="rec" href="https://drive.google.com/drive/folders/1Z5GrjdOuZNAsQAT1lXaaDp4Pru-iKL5T" target="_blank" rel="noopener"><b>Logo del proyecto</b><span>PNG y SVG</span></a>
+<a class="rec" href="https://www.canva.com/folder/FAHdhjtRmDU" target="_blank" rel="noopener"><b>Plantillas de Canva</b><span>Cartas, carteles, diplomas…</span></a>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<img src="logo.svg" alt="">
+Colegio Calasancio · Zaragoza · Proyecto de centro «El Gran Consejo»
+</footer>
+
+<script>
+(function(){
+var b=document.getElementById('menuBtn'),m=document.getElementById('menu');
+b.addEventListener('click',function(){var a=m.classList.toggle('abierto');b.setAttribute('aria-expanded',a?'true':'false');});
+m.addEventListener('click',function(e){if(e.target.tagName==='A'&&window.innerWidth<=900){m.classList.remove('abierto');b.setAttribute('aria-expanded','false');}});
+})();
+</script>
+</body>
+</html>
