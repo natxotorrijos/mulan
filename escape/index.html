@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Templo sellado · Escape room del Gran Consejo</title>
+<meta name="claude:search" content="Escape room digital por equipos ambientado en la China de Mulan: cada clan abre siete sellos con retos de orden, cifrado, laberinto, elección, candado, adivinanza y memoria. Al final, todos los clanes juntan sus palabras en la Gran Puerta, que se proyecta en pantalla grande, y el templo se abre para todos. Juego cooperativo de presentación para profesorado, estilo papel de arroz, rojo y dorado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Nunito+Sans:wght@400;700;800&family=Caveat:wght@600&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#1F1A17;--ink2:#2B231F;--paper:#F4ECDB;--paper2:#FBF6EA;--red:#A8231C;--red2:#7E1A15;--gold:#D9A441;--body:#4A3F36;--soft:#E6D9BF;--line:#E2D4B6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ink);color:var(--soft);font:17px/1.55 'Nunito Sans',Arial,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:'Cinzel',Georgia,serif;margin:0;line-height:1.08;color:var(--paper)}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:10px 18px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input{font:inherit;font-size:18px}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 48px}
+.btn{background:var(--red);color:var(--paper);font-weight:800}
+.btn.gold{background:var(--gold);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--soft);border:2px solid #5A4A40}
+.mushu{font-family:'Caveat','Brush Script MT',cursive;font-size:26px;color:var(--gold);line-height:1.2}
+.hide{display:none!important}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+.shake{animation:shake .4s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#sorteo .hero{position:relative;padding:20px 16px 80px;text-align:center;overflow:hidden}
+#sorteo .hero h1{font-size:clamp(34px,7vw,64px)}
+#sorteo .hills{position:absolute;left:0;bottom:0;width:100%;height:80px}
+.nbtns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.nbtns button{font:800 clamp(32px,6vw,52px) 'Cinzel',serif;width:120px;height:120px;border-radius:20px;background:var(--red);color:var(--paper)}
+.wheel{margin:10px auto 18px;max-width:560px;min-height:220px;border-radius:24px;background:var(--paper);color:var(--ink);display:grid;place-items:center;text-align:center;padding:20px;border:6px solid var(--gold)}
+.wheel .ch{font-size:clamp(70px,14vw,120px);line-height:1}
+.wheel .nm{font:800 clamp(24px,4vw,38px) 'Cinzel',serif}
+.wheel .tip{font-size:17px;color:var(--body);margin-top:6px}
+.wheel.spin .ch{animation:pop .15s}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:18px}
+.slot{background:var(--ink2);border:2px solid #3A2F29;border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center}
+.slot b{display:block;color:var(--paper)}
+.slot .ch{font-size:34px;color:var(--c);line-height:1}
+.slot.done{border-color:var(--c)}
+.big2{font-size:20px;padding:16px 26px}
+</style>
+<section id="sorteo" class="hide">
+<div class="hero">
+<svg class="hills" viewBox="0 0 1920 300" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,300 0,170 220,60 420,190 640,40 900,210 1120,90 1380,230 1600,110 1920,200 1920,300" fill="#3A2F29"/><polygon points="0,300 0,240 300,150 560,250 860,170 1180,260 1500,180 1920,250 1920,300" fill="#2A221E"/></svg>
+<div style="position:relative;width:84px;height:84px;margin:0 auto 6px;border-radius:50%;background:#F4ECDB;display:grid;place-items:center"><img src="../logo.svg" alt="Logo" style="width:66px;height:66px;object-fit:contain"></div>
+<p class="mushu" style="position:relative">El Templo sellado · Escape room del Gran Consejo</p>
+<h1 style="position:relative">El sorteo de los clanes</h1>
+<p style="position:relative;color:var(--paper);max-width:620px;margin:10px auto 0">Cada equipo sale al frente y descubre qué clan le ha tocado. Ningún clan se repite.</p>
+</div>
+<div class="wrap">
+<div class="panel" id="sSetup" style="text-align:center">
+<h2 style="font-size:28px">¿Cuántos equipos hay?</h2>
+<div class="nbtns"><button data-n="3">3</button><button data-n="4">4</button><button data-n="5">5</button></div>
+</div>
+<div id="sDraw" class="hide">
+<div class="wheel" id="sWheel" aria-live="polite"></div>
+<div class="row" style="justify-content:center"><button class="btn gold big2" id="sNext"></button><button class="btn big2 hide" id="sDoor">Abrir la Gran Puerta</button></div>
+<div class="slots" id="sSlots"></div>
+<div class="row" style="justify-content:center;margin-top:20px"><button class="btn ghost" id="sReset">Repetir el sorteo</button></div>
+</div>
+<div class="row" style="justify-content:center;margin-top:28px"><button class="btn ghost" id="sTeam">Soy un equipo: entrar en mi clan</button></div>
+</div>
+</section>
+
+<style>
+#home .hero{position:relative;min-height:62vh;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:40px 16px 150px;overflow:hidden;text-align:center}
+#home .sun{position:absolute;width:min(70vw,460px);aspect-ratio:1;border-radius:50%;background:var(--red);left:50%;top:44%;transform:translate(-50%,-50%);opacity:.9}
+#home .hills{position:absolute;left:0;bottom:0;width:100%;height:170px}
+#home .hero>*:not(.sun):not(.hills){position:relative}
+#home h1{font-size:clamp(38px,8vw,72px)}
+#home .sub{font-size:19px;max-width:620px;margin:0 auto;color:var(--paper)}
+.clans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin-top:10px}
+.clan{background:var(--paper2);color:var(--ink);border-radius:16px;padding:18px;text-align:left;display:flex;gap:14px;align-items:center;border-left:10px solid var(--c)}
+.clan b{font-family:'Cinzel',serif;font-size:20px;display:block}
+.clan .ch{font-size:44px;color:var(--c);line-height:1}
+.how{display:grid;gap:12px;margin-top:28px}
+.how ol{margin:0;padding-left:22px}
+.how li{margin:6px 0}
+.plan{display:grid;gap:8px}
+.plan .r{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;align-items:start}
+.plan .m{font-family:'Cinzel',serif;font-weight:800;color:var(--gold)}
+.plan .b{height:8px;border-radius:4px;background:var(--red);margin-top:6px}
+.panel{background:var(--ink2);border:1px solid #3A2F29;border-radius:16px;padding:20px}
+</style>
+<section id="home">
+<div class="hero">
+<div class="sun"></div>
+<svg class="hills" viewBox="0 0 1920 300" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,300 0,170 220,60 420,190 640,40 900,210 1120,90 1380,230 1600,110 1920,200 1920,300" fill="#3A2F29"/><polygon points="0,300 0,240 300,150 560,250 860,170 1180,260 1500,180 1920,250 1920,300" fill="#2A221E"/></svg>
+<div style="position:relative;width:84px;height:84px;margin:0 auto 6px;border-radius:50%;background:#F4ECDB;display:grid;place-items:center"><img src="../logo.svg" alt="Logo" style="width:66px;height:66px;object-fit:contain"></div>
+<p class="mushu">Mushu os da la bienvenida…</p>
+<h1>El Templo sellado</h1>
+<p class="sub">El templo donde se reúne el Gran Consejo tiene siete sellos. Cada clan debe abrirlos. Pero la Gran Puerta solo se abrirá si llegan todos juntos.</p>
+</div>
+<div class="wrap">
+<h2 style="font-size:28px">Elegid vuestro clan</h2>
+<div class="clans" id="clanBtns"></div>
+<div class="how">
+<div class="panel">
+<h3 style="font-size:22px;margin-bottom:8px">Cómo se juega</h3>
+<ol>
+<li>En la pantalla grande, Mulan elige cuántos equipos hay y hace <b>el sorteo de los clanes</b>. Después proyecta <b>la Gran Puerta</b>.</li>
+<li>Cada equipo abre esta página en un móvil, tablet u ordenador y entra en el clan que le ha tocado en el sorteo. Una vez dentro, no se puede cambiar.</li>
+<li>Cada clan abre <b>siete sellos</b>. Cada sello desvela un secreto del Gran Consejo.</li>
+<li>Al abrir el séptimo, el clan recibe <b>una palabra</b>. Hay que llevarla a la Gran Puerta.</li>
+<li>Cada clan empieza con <b>1000 puntos</b>. Cada pista resta: 50 la primera, 100 la segunda y 150 la tercera de cada sello.</li>
+<li>La puerta solo se abre con las palabras de todos los clanes. Después, cada clan escribe sus puntos y se descubre el clan ganador. Si un clan se atasca, los demás pueden ayudarle.</li>
+</ol>
+</div>
+<div class="panel">
+<h3 style="font-size:22px;margin-bottom:10px">Guion de la sesión · 45 minutos</h3>
+<div class="plan" id="plan"></div>
+</div>
+<button class="btn gold" id="goDoor">Ir al sorteo y a la Gran Puerta (pantalla del proyector)</button>
+</div>
+</div>
+</section>
+
+<style>
+#game .top{position:sticky;top:0;z-index:5;background:var(--ink);border-bottom:1px solid #3A2F29}
+#game .bar{max-width:1000px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+#game .who{display:flex;gap:10px;align-items:center;font-family:'Cinzel',serif;font-weight:800;color:var(--paper)}
+#game .who .ch{font-size:30px}
+.seals{display:flex;gap:8px}
+.seal{width:34px;height:34px;border-radius:50%;border:2px solid #5A4A40;display:grid;place-items:center;font-family:'Cinzel',serif;font-size:14px;color:#8A7A6A}
+.seal.done{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.seal.now{border-color:var(--paper);color:var(--paper)}
+.pts{font-weight:800;color:var(--paper);background:var(--red);border-radius:999px;padding:4px 12px;font-variant-numeric:tabular-nums}
+.clock{font-variant-numeric:tabular-nums;color:var(--gold);font-weight:800}
+.stage{background:var(--paper);color:var(--body);border-radius:20px;padding:clamp(18px,4vw,36px);margin-top:18px;animation:pop .35s ease-out}
+.stage h2{color:var(--ink);font-size:clamp(26px,5vw,38px)}
+.stage .eyebrow{color:var(--red);font-weight:800;margin:0 0 6px}
+.stage .story{font-size:18px;margin:12px 0 18px;max-width:68ch}
+.say{display:flex;gap:12px;align-items:flex-start;background:var(--ink2);border-radius:14px;padding:12px 16px;margin-top:16px}
+.say .mushu{font-size:24px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.msg{min-height:26px;font-weight:700;color:var(--red);margin-top:10px}
+.tiles{display:grid;gap:10px}
+.tile{background:var(--paper2);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:14px;text-align:left;font-size:17px}
+.tile.on{border-color:var(--red);background:#F6DCD5}
+.tile.used{opacity:.35;pointer-events:none}
+.built{background:#FFF;border:2px dashed #C9A96A;border-radius:12px;padding:12px 16px;min-height:60px;font-family:'Cinzel',serif;color:var(--ink);font-size:18px;line-height:1.5}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.legend div{background:var(--paper2);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+.legend .g{font-size:34px;color:var(--red);line-height:1.1}
+.legend small{display:block;color:#7A6A5E;font-size:13px}
+.coded{font-size:clamp(44px,10vw,72px);letter-spacing:.25em;color:var(--ink);text-align:center;margin:16px 0}
+.answer{padding:12px 14px;border-radius:12px;border:2px solid #C9A96A;background:#FFF;color:var(--ink);text-transform:uppercase;width:min(100%,280px);min-height:48px}
+.letter{background:var(--paper2);border:1px solid #C9A96A;border-radius:6px;padding:20px;font-family:'Cinzel',serif;color:var(--ink);box-shadow:0 6px 0 #E2D4B6}
+.nums{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.nums span{background:var(--paper2);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:15px}
+.nums b{font-size:24px;color:var(--red);margin-right:4px}
+.dials{display:flex;gap:14px;justify-content:center;margin:16px 0}
+.dial{display:flex;flex-direction:column;align-items:center;gap:6px}
+.dial output{width:72px;height:84px;display:grid;place-items:center;background:var(--ink);color:var(--gold);font:800 48px 'Cinzel',serif;border-radius:12px}
+.dial button{background:var(--ink2);color:var(--paper);width:72px;padding:4px}
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:560px}
+.card{aspect-ratio:3/4;border-radius:12px;background:var(--red);color:var(--gold);display:grid;place-items:center;font-family:'Cinzel',serif;font-size:28px;padding:4px;transition:transform .25s,background .25s}
+.card.up,.card.ok{background:var(--paper2);color:var(--ink);border:2px solid var(--line)}
+.card.ok{border-color:var(--gold);background:#FBEFCF}
+.card span{display:block;text-align:center;line-height:1.1}
+.card .g{font-size:clamp(30px,7vw,44px);color:var(--red)}
+.card small{font:700 13px 'Nunito Sans',sans-serif}
+.maze{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;max-width:480px}
+.mc{aspect-ratio:1;border-radius:8px;display:grid;place-items:center;font-size:clamp(20px,5vw,32px);background:#E9DCC0;color:var(--ink);position:relative}
+.mc.tM{background:#8A7A6A;color:var(--paper)}.mc.tw{background:#5B8DB8;color:#FFF}
+.mc.tH,.mc.tT{background:var(--gold)}
+.mc.me::after{content:'兰';position:absolute;inset:12%;border-radius:50%;background:var(--red);color:var(--paper);display:grid;place-items:center;font-size:.75em;box-shadow:0 0 0 3px var(--paper)}
+.moves{margin-top:12px;font-weight:800;color:var(--ink);min-height:26px;overflow-wrap:anywhere}
+.btn.ghost.dark{color:var(--ink);border-color:#C9A96A}
+.reveal{text-align:center}
+.reveal .big{width:120px;height:120px;border-radius:50%;background:var(--gold);color:var(--red);display:grid;place-items:center;margin:0 auto 14px;font-size:56px;animation:pop .5s ease-out}
+.reveal p{max-width:60ch;margin:12px auto;font-size:18px}
+.word{font-family:'Cinzel',serif;font-weight:800;font-size:clamp(44px,12vw,96px);color:var(--red);letter-spacing:.06em;margin:10px 0}
+.modal{position:fixed;inset:0;background:#000A;display:grid;place-items:center;z-index:20;padding:16px}
+.modal .box{background:var(--paper);color:var(--body);border-radius:16px;padding:22px;max-width:420px}
+</style>
+<section id="game" class="hide">
+<div class="top"><div class="bar">
+<div class="who"><span class="ch" id="gCh"></span><span id="gName"></span></div>
+<div class="seals" id="gSeals" aria-label="Sellos abiertos"></div>
+<div class="row" style="margin:0;gap:12px"><span class="pts" id="gPts">1000 puntos</span><span class="clock" id="gClock">00:00</span><button class="btn ghost" id="gHint">Pista (3)</button></div>
+</div></div>
+<div class="wrap"><div id="gStage"></div>
+</div>
+</section>
+
+<style>
+#door{min-height:100vh;display:flex;flex-direction:column}
+#door .head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 24px}
+#door .head h2{font-size:clamp(24px,3vw,38px)}
+#dClock{font:800 clamp(40px,7vw,84px) 'Cinzel',serif;color:var(--gold);font-variant-numeric:tabular-nums}
+#dClock.extra{color:#F08A7A}
+.gate{position:relative;flex:1;margin:0 24px 24px;border-radius:24px 24px 8px 8px;overflow:hidden;min-height:440px;background:radial-gradient(circle at 50% 40%,#FBEFCF,#D9A441 70%)}
+.inside{position:absolute;inset:0;z-index:1;display:grid;place-items:center;text-align:center;padding:30px;color:var(--ink)}
+.inside h1{color:var(--red);font-size:clamp(34px,6vw,72px)}
+.inside p{font-size:clamp(18px,2.2vw,26px);max-width:900px;margin:12px auto}
+.leaf{position:absolute;top:0;bottom:0;z-index:2;width:50%;background:var(--red);background-image:radial-gradient(circle,var(--gold) 0 7px,transparent 8px);background-size:70px 70px;background-position:35px 35px;border:8px solid var(--red2);transition:transform 2.2s cubic-bezier(.6,0,.2,1)}
+.leaf.l{left:0}.leaf.r{right:0}
+.gate.open .leaf.l{transform:translateX(-102%)}.gate.open .leaf.r{transform:translateX(102%)}
+.locks{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;gap:12px;width:min(92%,620px);z-index:3;transition:opacity .6s}
+.gate.open .locks{opacity:0;pointer-events:none}
+.lock{display:grid;grid-template-columns:56px minmax(0,1fr) 44px;gap:12px;align-items:center;background:#1F1A17E6;border:3px solid var(--c);border-radius:16px;padding:10px 14px}
+.lock .ch{font-size:40px;color:var(--c);text-align:center}
+.lock label{display:block;font-weight:800;color:var(--paper);font-size:15px}
+.lock input{width:100%;padding:8px 12px;border-radius:10px;border:2px solid #5A4A40;background:var(--paper2);color:var(--ink);text-transform:uppercase;font-weight:800;letter-spacing:.06em}
+.lock .st{font-size:30px;text-align:center}
+.lock.ok{background:#3A2F29F2;border-color:var(--gold)}
+.lock.ok input{background:#FBEFCF;border-color:var(--gold)}
+.setup{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.setup select{font:inherit;padding:10px;border-radius:10px;min-height:44px}
+.lantern{position:absolute;bottom:-80px;width:34px;height:46px;border-radius:45%;background:radial-gradient(circle at 50% 40%,#FFD48A,#C0392B 70%);box-shadow:0 0 24px #FFB347;animation:rise 7s linear forwards;z-index:0}
+@keyframes rise{to{transform:translateY(-120vh) translateX(30px)}}
+.rank{display:grid;gap:6px;max-width:560px;margin:8px auto 0}
+.rank div{display:flex;justify-content:space-between;gap:12px;background:#FFFFFFAA;padding:8px 16px;border-radius:10px;font-weight:800;font-size:clamp(16px,1.8vw,22px)}
+.rank .win{background:var(--red);color:var(--paper)}
+.lock > span:nth-child(2){display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:6px 8px}
+.lock label{grid-column:1/-1}
+.lock .p{margin-top:0}
+.prize{display:inline-block;margin-top:14px;background:var(--red);color:var(--paper);border-radius:14px;padding:14px 22px;font-weight:800;font-size:clamp(18px,2vw,24px)}
+</style>
+<section id="door" class="hide">
+<div class="head">
+<div style="display:flex;gap:14px;align-items:center"><div style="width:64px;height:64px;flex:none;border-radius:50%;background:#F4ECDB;display:grid;place-items:center"><img src="../logo.svg" alt="Logo" style="width:50px;height:50px;object-fit:contain"></div><div><p class="mushu" style="margin:0">La Gran Puerta del Templo</p><h2>Traed vuestras palabras</h2></div></div>
+<div class="setup" id="dSetup">
+<label>Clanes <select id="dCount"><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option></select></label>
+<label>Minutos <select id="dMin"><option>20</option><option>25</option><option selected>30</option><option>35</option></select></label>
+<button class="btn gold" id="dStart">Empezar</button>
+</div>
+<div id="dClock" class="hide">30:00</div>
+<button class="btn ghost" id="dBack">Inicio</button>
+</div>
+<div class="gate" id="gate">
+<div class="inside">
+<div>
+<p class="mushu" style="font-size:34px;color:var(--red2)">¡Lo habéis conseguido juntos!</p>
+<h1>El Templo está abierto</h1>
+<p id="motto" style="font-family:'Cinzel',serif;font-weight:800;font-size:clamp(24px,3.4vw,44px);color:var(--ink)">JUNTOS CUIDAMOS EL GRAN IMPERIO</p>
+<p>Desde hoy, todos sois <b>Guardianes del Templo</b>: custodiáis las cartas del Imperio, guiáis a vuestro clan sin darle la respuesta y lo hacéis crecer.</p>
+<p id="rankT" style="font-family:'Cinzel',serif;font-weight:800;color:var(--red);margin-bottom:4px"></p><div class="rank" id="rank"></div><div class="prize">Premio especial para el clan ganador… y un regalo para cada guardián</div>
+</div>
+</div>
+<div class="leaf l"></div><div class="leaf r"></div>
+<div class="locks" id="dLocks"></div>
+</div>
+</section>
+
+<div class="modal hide" id="modal"><div class="box"><p id="mText" style="margin-top:0"></p><div class="row"><button class="btn" id="mYes">Sí</button><button class="btn ghost" id="mNo" style="color:var(--body);border-color:#C9A96A">No</button></div></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const CLANS=[
+{id:'dragon',n:'Clan del Dragón',c:'#E04A3A',ch:'龙',w:'JUNTOS',d:'Valentía'},
+{id:'loto',n:'Clan del Loto',c:'#E07BA0',ch:'莲',w:'CUIDAMOS',d:'Calma'},
+{id:'bambu',n:'Clan del Bambú',c:'#5FAE6E',ch:'竹',w:'EL',d:'Paciencia'},
+{id:'fenix',n:'Clan del Fénix',c:'#F0A030',ch:'凤',w:'IMPERIO',d:'Renacer'},
+{id:'grulla',n:'Clan de la Grulla',c:'#6FA8DC',ch:'鹤',w:'GRAN',d:'Sabiduría'}];
+const KEY='templo-sellado-v1';
+let S={clan:null,seal:0,hints:6,hl:0,pts:1000,start:0,open:false};
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.clan)S=v}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+let ac;
+function tone(freqs,dur=1.2){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime;freqs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+i*.12);g.gain.linearRampToValueAtTime(.18,t+i*.12+.02);g.gain.exponentialRampToValueAtTime(.001,t+i*.12+dur);o.connect(g).connect(ac.destination);o.start(t+i*.12);o.stop(t+i*.12+dur)})}catch(e){}}
+const win=()=>tone([392,523,659,784],1.6), fail=()=>tone([196,165],.4);
+
+function confirmBox(text,yes){$('#mText').textContent=text;$('#modal').classList.remove('hide');$('#mYes').onclick=()=>{$('#modal').classList.add('hide');yes()};$('#mNo').onclick=()=>$('#modal').classList.add('hide')}
+
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+const SEALS=[
+{t:'El decreto roto',ch:'令',story:'Mushu ha tropezado con el decreto de Fa Zhou y el pergamino se ha hecho pedazos. Tocad los fragmentos en el orden correcto para recomponerlo.',
+hint:['Empezad por quien firma el decreto.','El segundo trozo dice qué funda: «fundo hoy el Gran Consejo».','Orden completo: «Yo, Fa Zhou…», «fundo hoy…», «un lugar donde…», «piensan juntos…» y «Quien entre…».'],
+reveal:'<b>La historia.</b> Mulan ha vuelto a casa. Su padre sabe que el Imperio tiene problemas que nadie puede resolver solo, y funda el Gran Consejo. Todo el colegio forma parte de él.',
+render(){const parts=['Yo, Fa Zhou, padre de Mulan,','fundo hoy el Gran Consejo:','un lugar donde niños, jóvenes y maestros','piensan juntos para cuidar del Imperio.','Quien entre en él será consejero.'];
+let k=0;const order=shuffle(parts.map((p,i)=>i));
+return{html:`<div class="built" id="built" aria-live="polite"></div><div class="tiles" style="margin-top:12px">${order.map(i=>`<button class="tile" data-i="${i}">${parts[i]}</button>`).join('')}</div>`,
+init(el,done,say){el.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===k){b.classList.add('used');$('#built').innerHTML+=(k?' ':'')+parts[i];k++;if(k===parts.length)setTimeout(done,500)}else{k=0;$('#built').textContent='';el.querySelectorAll('.tile').forEach(x=>x.classList.remove('used'));el.querySelector('.tiles').classList.add('shake');setTimeout(()=>el.querySelector('.tiles').classList.remove('shake'),400);fail();say('¡Achís! He estornudado y se ha vuelto a desordenar. Otra vez desde el principio.')}})}}}},
+{t:'El alfabeto secreto',ch:'字',story:'En la puerta del templo hay una palabra escrita con el alfabeto secreto del Consejo. Cada símbolo esconde una letra. Descifradla y escribidla.',
+hint:['Cada símbolo es una letra: buscad cada uno en la tabla.','山 es la C y 水 es la L. Os faltan dos.','Es lo que forma cada clase en el Consejo: C-L-A-N.'],
+reveal:'<b>Los consejeros y los clanes.</b> Cada alumno y alumna es consejero del Gran Consejo. Cada clase es un clan, y podrá elegir su propio nombre.',
+render(){const L=[['山','C','montaña'],['水','L','agua'],['火','A','fuego'],['木','N','árbol'],['月','E','luna'],['日','S','sol'],['金','O','oro'],['土','R','tierra']];
+return{html:`<div class="legend">${L.map(x=>`<div><span class="g">${x[0]}</span><b>${x[1]}</b><small>${x[2]}</small></div>`).join('')}</div><p class="coded" aria-label="Símbolos: montaña, agua, fuego, árbol">山水火木</p><form class="row" id="f"><input class="answer" id="a" autocomplete="off" aria-label="Palabra descifrada" placeholder="Vuestra respuesta"><button class="btn">Comprobar</button></form>`,
+init(el,done,say){el.querySelector('#f').onsubmit=e=>{e.preventDefault();if(norm(el.querySelector('#a').value)==='CLAN')done();else{fail();el.querySelector('#a').classList.add('shake');setTimeout(()=>el.querySelector('#a').classList.remove('shake'),400);say('Mmm, eso no lo pone. Y mira que yo leo de todo.')}}}}}},
+{t:'El camino al templo',ch:'路',story:'Mulan tiene que llegar desde su casa (家) hasta el templo (庙) sin chocar con las montañas (山) ni caer al río (水). Programad su camino con los puntos cardinales y pulsad «Caminar».',
+hint:['El norte está arriba, el sur abajo, el este a la derecha y el oeste a la izquierda.','Bajad primero por la columna de la izquierda, junto a la casa.','Una ruta que funciona: S, S, S, E, E, S, E, E, E.'],
+reveal:'<b>Cada carta, una aventura.</b> Las cartas del Imperio llevarán a los clanes a orientarse, investigar, crear o ayudar a otros. Cada etapa recibirá cartas a su medida.',
+render(){const G=['H..M..','.M...M','.M~~..','...~M.','M....T'];let moves=[];const D={N:[0,-1],S:[0,1],E:[1,0],O:[-1,0]},AR={N:'↑ N',S:'↓ S',E:'→ E',O:'← O'};
+const cell=ch=>ch==='M'?'山':ch==='~'?'水':ch==='H'?'家':ch==='T'?'庙':'';
+return{html:`<div class="maze" id="mz">${G.map((r,y)=>[...r].map((ch,x)=>`<div class="mc t${ch==='.'?'p':ch==='~'?'w':ch}" data-x="${x}" data-y="${y}">${cell(ch)}</div>`).join('')).join('')}</div><div class="moves" id="mv" aria-live="polite">Sin pasos todavía</div><div class="row">${Object.keys(AR).map(k=>`<button class="btn ghost dark" data-k="${k}">${AR[k]}</button>`).join('')}<button class="btn ghost dark" id="undo">Borrar último</button><button class="btn" id="go">Caminar</button></div>`,
+init(el,done,say){const mv=el.querySelector('#mv');const show=()=>mv.textContent=moves.length?moves.map(k=>AR[k]).join('  '):'Sin pasos todavía';
+const put=(x,y)=>{el.querySelectorAll('.mc').forEach(c=>c.classList.toggle('me',+c.dataset.x===x&&+c.dataset.y===y))};put(0,0);
+el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{if(moves.length<20){moves.push(b.dataset.k);show();tone([700],.06)}});
+el.querySelector('#undo').onclick=()=>{moves.pop();show()};
+let busy=false;el.querySelector('#go').onclick=()=>{if(busy||!moves.length)return;busy=true;let x=0,y=0,i=0;put(0,0);
+const step=()=>{if(i>=moves.length){busy=false;if(G[y][x]==='T')done();else{say('Mulan se ha quedado a medio camino. ¡Le faltan pasos!');put(0,0)}return}
+const [dx,dy]=D[moves[i++]];const nx=x+dx,ny=y+dy;const ch=(G[ny]||'')[nx];
+if(ch===undefined||ch==='M'||ch==='~'){fail();busy=false;say(ch==='M'?'¡Pum! Mulan se ha chocado con una montaña. Vuelta a casa.':ch==='~'?'¡Chof! Al río. Menos mal que Mulan sabe nadar. Vuelta a casa.':'¡Eso se sale del mapa! Vuelta a casa.');setTimeout(()=>put(0,0),500);return}
+x=nx;y=ny;put(x,y);tone([500+i*40],.08);if(G[y][x]==='T'){busy=false;setTimeout(done,500);return}setTimeout(step,350)};step()}}}}},
+{t:'El juramento del guardián',ch:'守',story:'Solo quien sabe qué hace un guardián puede pasar. Elegid las tres frases verdaderas. Ojo: Mushu ha colado algunas trampas.',
+hint:['Un guardián no hace el trabajo del clan: lo cuida.','Descartad las frases de la merienda, de esconder cartas y de Mushu.','Las buenas hablan de custodiar las cartas, guiar sin dar la respuesta y celebrar que el clan crece.'],
+reveal:'<b>Vuestro papel.</b> Sois los Guardianes del Templo: custodiáis las cartas del Imperio, guiáis al clan sin darle la respuesta y lo hacéis crecer.',
+render(){const O=[['Custodia las cartas del Imperio y las abre con su clan',1],['Resuelve las cartas mientras el clan merienda',0],['Guía al clan a pensar sin darle la respuesta',1],['Esconde las cartas para que haya más emoción',0],['Celebra cada vez que el clan crece',1],['Obliga a Mushu a hacer todas las guardias',0]];
+const o=shuffle(O);return{html:`<div class="tiles" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">${o.map((x,i)=>`<button class="tile" aria-pressed="false" data-i="${i}">${x[0]}</button>`).join('')}</div><div class="row"><button class="btn" id="c">Jurar</button></div>`,
+init(el,done,say){el.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on'))});el.querySelector('#c').onclick=()=>{const sel=[...el.querySelectorAll('.tile')].map(b=>b.classList.contains('on'));const ok=o.every((x,i)=>!!x[1]===sel[i]);if(ok)done();else{fail();say(sel.filter(Boolean).length!==3?'Tienen que ser tres. Ni una más, ni una menos. Lo dice el reglamento… que acabo de inventarme.':'Casi. Alguna de esas la he colado yo. ¡Soy muy bueno colando cosas!')}}}}}},
+{t:'El candado de la carta',ch:'信',story:'Ha llegado una carta del Imperio, pero viene cerrada con candado. En el sobre hay tres números chinos. Usad la tabla para abrirlo.',
+hint:['Usad la tabla de números chinos que hay debajo del sobre.','三 es 3 y 二 es 2. Solo os falta el del medio.','七 es 7. El código es 3-7-2.'],
+reveal:'<b>Las cartas del Imperio.</b> A cada clan le irán llegando cartas con problemas y propuestas. El clan la abre, delibera y busca una solución entre todos.',
+render(){const N='一二三四五六七八九';let v=[0,0,0];
+return{html:`<div class="letter"><p style="margin:0 0 6px">Sobre lacrado · Para el clan</p><p style="font-size:clamp(38px,9vw,60px);margin:0;color:var(--red);letter-spacing:.2em;text-align:center">三 · 七 · 二</p></div><div class="nums">${[...N].map((c,i)=>`<span><b>${c}</b>${i+1}</span>`).join('')}</div><div class="dials">${v.map((x,i)=>`<div class="dial"><button data-i="${i}" data-d="1" aria-label="Subir rueda ${i+1}">▲</button><output id="o${i}">0</output><button data-i="${i}" data-d="-1" aria-label="Bajar rueda ${i+1}">▼</button></div>`).join('')}</div><div class="row" style="justify-content:center"><button class="btn" id="c">Abrir el candado</button></div>`,
+init(el,done,say){el.querySelectorAll('.dial button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;v[i]=(v[i]+ +b.dataset.d+10)%10;el.querySelector('#o'+i).textContent=v[i];tone([880],.08)});el.querySelector('#c').onclick=()=>{if(v.join('')==='372')done();else{fail();el.querySelector('.dials').classList.add('shake');setTimeout(()=>el.querySelector('.dials').classList.remove('shake'),400);say('El candado no se mueve. Y eso que le he dado un cabezazo.')}}}}}},
+{t:'La adivinanza de Mushu',ch:'谜',story:'Mushu no os deja pasar sin resolver su adivinanza: «Tengo puertas, pero no soy casa. Guardo cartas, pero no soy buzón. El Consejo se reúne en mí y unos guardianes me cuidan. ¿Qué soy?»',
+hint:['Pensad en el lugar donde se reúne el Consejo.','Vosotros sois los Guardianes del…','Seis letras: T _ _ _ _ O.'],
+reveal:'<b>El Templo.</b> Es el lugar donde se reúne el Gran Consejo y donde se guardan las cartas del Imperio. Y vosotros sois quienes lo cuidan.',
+render(){return{html:`<form class="row" id="f"><input class="answer" id="a" autocomplete="off" aria-label="Respuesta a la adivinanza" placeholder="Vuestra respuesta"><button class="btn">Responder</button></form>`,
+init(el,done,say){el.querySelector('#f').onsubmit=e=>{e.preventDefault();const v=norm(el.querySelector('#a').value);if(v==='TEMPLO'||v==='ELTEMPLO')done();else{fail();say(v==='BUZON'?'¡Que no soy un buzón! Lo pone bien clarito.':'Frío, frío. Y eso que yo escupo fuego.')}}}}}},
+{t:'Los farolillos de la memoria',ch:'灯',story:'Para que el templo se ilumine hay que encender los farolillos por parejas. Dad la vuelta a dos y, si coinciden, se quedan encendidos.',
+hint:['Fijaos en el símbolo grande, no en el color del farolillo.','Repartíos: uno recuerda la fila de arriba y otro la de abajo.','Decid en voz alta cada símbolo que aparece. La memoria del clan es más fuerte que la de uno solo.'],
+reveal:'<b>Crecer en el Consejo.</b> Cada carta resuelta hace subir de nivel al clan. Como estos farolillos, el Consejo se va iluminando poco a poco.',
+render(){const P=[['灯','farolillo'],['扇','abanico'],['莲','loto'],['竹','bambú'],['月','luna'],['山','montaña']];const deck=shuffle([...P,...P]);let open=[],lock=false,found=0;
+return{html:`<div class="mem">${deck.map((p,i)=>`<button class="card" data-i="${i}" aria-label="Farolillo ${i+1}">福</button>`).join('')}</div>`,
+init(el,done,say){const cards=[...el.querySelectorAll('.card')];cards.forEach(b=>b.onclick=()=>{if(lock||b.classList.contains('up')||b.classList.contains('ok'))return;const p=deck[+b.dataset.i];b.classList.add('up');b.innerHTML=`<span><span class="g">${p[0]}</span><small>${p[1]}</small></span>`;open.push(b);if(open.length===2){const[a,c]=open;if(deck[+a.dataset.i][0]===deck[+c.dataset.i][0]){a.classList.add('ok');c.classList.add('ok');open=[];found++;tone([660,880],.4);if(found===P.length)setTimeout(done,600)}else{lock=true;setTimeout(()=>{[a,c].forEach(x=>{x.classList.remove('up');x.textContent='福'});open=[];lock=false},900)}}})}}}}];
+
+const HINTJOKES=['El grillo de la suerte os susurra:','Cri-cri… traducción del grillo:','El grillo, que sabe más que yo, dice:'];
+let say=()=>{}, timer;
+
+const PLAN=[['0-5′',5,'Bienvenida: Mulan ha vuelto y su padre funda el Gran Consejo.'],['5-8′',3,'Sorteo de clanes en la pantalla grande; cada equipo abre esta página y entra en el suyo.'],['8-38′',30,'Escape room: siete sellos. La Gran Puerta lleva la cuenta atrás de 30 minutos.'],['38-41′',3,'La Gran Puerta: los clanes escriben sus palabras y el templo se abre.'],['41-45′',4,'Premio y cierre: desde hoy, todos sois Guardianes del Templo.']];
+$('#plan').innerHTML=PLAN.map(p=>`<div class="r"><span class="m">${p[0]}</span><span>${p[2]}<div class="b" style="width:${p[1]/30*100}%"></div></span></div>`).join('');
+function buildHome(){$('#clanBtns').innerHTML=CLANS.map(c=>`<button class="clan" style="--c:${c.c}" data-id="${c.id}"><span class="ch">${c.ch}</span><span><b>${c.n}</b>${c.d}</span></button>`).join('');
+$('#clanBtns').querySelectorAll('.clan').forEach(b=>b.onclick=()=>{const c=CLANS.find(x=>x.id===b.dataset.id);confirmBox(`¿Sois el ${c.n}? Una vez dentro, ya no podréis cambiar de clan.`,()=>{S={clan:c.id,seal:0,hints:6,hl:0,pts:1000,start:Date.now(),open:false};save();show('game')})})}
+
+function show(v){['sorteo','home','game','door'].forEach(x=>$('#'+x).classList.toggle('hide',x!==v));clearInterval(timer);window.scrollTo(0,0);
+if(v==='game')startGame();if(v==='door')startDoor();if(v==='sorteo')drawSorteo();
+try{history.replaceState(null,'',v==='door'?'#puerta':location.pathname+location.search)}catch(e){}}
+
+function clan(){return CLANS.find(c=>c.id===S.clan)}
+function startGame(){const c=clan();if(!c){show('home');return}
+$('#gCh').textContent=c.ch;$('#gCh').style.color=c.c;$('#gName').textContent=c.n;
+timer=setInterval(()=>{const s=Math.floor((Date.now()-S.start)/1000);$('#gClock').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},500);
+drawGame()}
+
+function drawSeals(){$('#gSeals').innerHTML=SEALS.map((s,i)=>`<span class="seal ${i<S.seal?'done':i===S.seal?'now':''}" title="${s.t}">${s.ch}</span>`).join('');$('#gHint').textContent='Pista ('+S.hints+')';$('#gPts').textContent=(S.pts??1000)+' puntos';$('#gHint').disabled=S.seal>=SEALS.length}
+
+function drawGame(){drawSeals();const st=$('#gStage');const c=clan();
+if(S.seal>=SEALS.length){st.innerHTML=`<div class="stage reveal"><div class="big">${c.ch}</div><p class="eyebrow">¡Los ${SEALS.length} sellos están abiertos!</p><h2>Vuestra palabra es</h2><p class="word">${c.w}</p><p class="eyebrow" style="margin-top:8px">Vuestra puntuación</p><p class="word" style="font-size:clamp(34px,8vw,60px);color:var(--ink)">${S.pts??1000} puntos</p><p>Llevad la palabra y los puntos a la <b>Gran Puerta</b> y escribidlos en el candado de vuestro clan. La puerta solo se abrirá cuando lleguen todos.</p><div class="say"><span class="mushu">Mientras esperáis, id a ayudar a otro clan. Un guardián no deja a nadie atrás… ¡y yo tampoco, salvo cuando hay arroz!</span></div></div>`;return}
+if(S.open){const s=SEALS[S.seal];st.innerHTML=`<div class="stage reveal"><div class="big">${s.ch}</div><p class="eyebrow">Sello ${S.seal+1} abierto</p><h2>${s.t}</h2><p>${s.reveal}</p><div class="row" style="justify-content:center"><button class="btn" id="next">${S.seal===SEALS.length-1?'Recibir vuestra palabra':'Al siguiente sello'}</button></div></div>`;
+$('#next').onclick=()=>{S.seal++;S.open=false;S.hl=0;save();drawGame()};return}
+const s=SEALS[S.seal],r=s.render();
+st.innerHTML=`<div class="stage"><p class="eyebrow">Sello ${S.seal+1} de ${SEALS.length}</p><h2>${s.t}</h2><p class="story">${s.story}</p><div id="pz">${r.html}</div><div class="say hide" id="say"><span class="mushu" id="sayT"></span></div></div>`;
+say=t=>{$('#say').classList.remove('hide');$('#sayT').textContent=t};
+r.init($('#pz'),()=>{win();S.open=true;save();drawGame()},say)}
+
+$('#gHint').onclick=()=>{if(S.seal>=SEALS.length||S.open)return;const h=SEALS[S.seal].hint;S.hl=S.hl||0;if(S.hl>=h.length){say('Ya os he dado todas las pistas de este sello: '+h[h.length-1]);return}if(S.hints<=0){say('Se acabaron las pistas del grillo. Ahora os toca a vosotros… o pedid ayuda a otro clan.');return}const cost=COST[S.hl];confirmBox(`Esta pista os costará ${cost} puntos. ¿La pedís?`,()=>{S.hints--;S.pts=(S.pts??1000)-cost;S.hl++;save();drawSeals();say(HINTJOKES[S.hl-1]+' (pista '+S.hl+' de '+h.length+', −'+cost+' puntos) '+h[S.hl-1])})};
+
+const COST=[50,100,150];
+let D={on:false,end:0,count:4,opened:[]};
+function startDoor(){$('#gate').classList.remove('open');D.opened=[];D.pts={};D.done=false;drawLocks()}
+function drawLocks(){const full=T.n&&T.drawn.length===T.n;$('#dCount').parentElement.classList.toggle('hide',!!full);const list=full?T.drawn.map(id=>CLANS.find(c=>c.id===id)):CLANS.slice(0,+$('#dCount').value);D.list=list;D.count=list.length;D.drawnLbl=!!full;
+$('#dLocks').innerHTML=list.map((c,i)=>`<div class="lock" style="--c:${c.c}" id="L${i}"><span class="ch">${c.ch}</span><span><label for="I${i}">${D.drawnLbl?'Equipo '+(i+1)+' · ':''}${c.n}</label><input id="I${i}" autocomplete="off" placeholder="Palabra del clan"><input id="P${i}" class="p" type="number" inputmode="numeric" min="0" max="1000" placeholder="Puntos" aria-label="Puntos del ${c.n}" disabled></span><span class="st" aria-live="polite">🔒</span></div>`).join('')+CLANS.filter(c=>!list.includes(c)).map(c=>`<div class="lock ok" style="--c:#8A7A6A"><span class="ch">${c.ch}</span><span><label>Grabado en la puerta</label><input value="${c.w}" disabled></span><span class="st">🔓</span></div>`).join('');
+list.forEach((c,i)=>{$('#I'+i).oninput=e=>{const ok=norm(e.target.value)===c.w;$('#L'+i).classList.toggle('ok',ok);$('#L'+i).querySelector('.st').textContent=ok?'🔓':'🔒';if(ok&&!D.opened.includes(i)){D.opened.push(i);tone([523,784],.6);e.target.disabled=true;$('#P'+i).disabled=false;$('#P'+i).focus()}};$('#P'+i).oninput=e=>{const v=parseInt(e.target.value,10);if(v>=0&&v<=1000)D.pts[i]=v;else delete D.pts[i];checkGate()}})}
+function checkGate(){const n=D.list.length;if(D.opened.length===n&&Object.keys(D.pts).length===n&&!D.done){clearTimeout(D.t);D.t=setTimeout(()=>{if(Object.keys(D.pts).length===n){D.done=true;[...document.querySelectorAll('.lock .p')].forEach(x=>x.disabled=true);openGate()}},1500)}}
+$('#dCount').onchange=drawLocks;
+$('#dStart').onclick=()=>{D.end=Date.now()+ +$('#dMin').value*60000;$('#dSetup').classList.add('hide');$('#dClock').classList.remove('hide');tone([262,330,392],1);
+clearInterval(timer);timer=setInterval(()=>{let s=Math.round((D.end-Date.now())/1000);const ex=s<0;s=Math.abs(s);$('#dClock').classList.toggle('extra',ex);$('#dClock').textContent=(ex?'+':'')+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');$('#dClock').title=ex?'Tiempo extra concedido por el Emperador':''},500)};
+function openGate(){clearInterval(timer);const rk=D.list.map((c,i)=>({c,p:D.pts[i]})).sort((a,b)=>b.p-a.p);const top=rk[0].p;$('#rank').innerHTML=rk.map(r=>`<div class="${r.p===top?'win':''}"><span>${r.p===top?'👑 ':''}${r.c.n}</span><span>${r.p} puntos</span></div>`).join('');$('#rankT').textContent=rk.filter(r=>r.p===top).length>1?'¡Empate! Ganan los clanes con más puntos':'Clan ganador: '+rk[0].c.n;setTimeout(()=>{$('#gate').classList.add('open');win();setTimeout(()=>tone([523,659,784,1047],2.4),900);
+for(let i=0;i<18;i++){const l=document.createElement('span');l.className='lantern';l.style.left=(4+Math.random()*92)+'%';l.style.animationDelay=(Math.random()*3)+'s';$('#gate').appendChild(l)}},700)}
+$('#goDoor').onclick=()=>show('sorteo');
+$('#dBack').onclick=()=>show('sorteo');
+const SK='templo-sorteo-v1';let T={n:0,drawn:[]};
+try{const v=JSON.parse(localStorage.getItem(SK));if(v&&v.n)T=v}catch(e){}
+const saveT=()=>{try{localStorage.setItem(SK,JSON.stringify(T))}catch(e){}};
+const card=(c,tip)=>`<div><div class="ch" style="color:${c.c}">${c.ch}</div><div class="nm">${c.n}</div>${tip?`<p class="tip">${tip}</p>`:''}</div>`;
+function drawSorteo(){const on=!!T.n;$('#sSetup').classList.toggle('hide',on);$('#sDraw').classList.toggle('hide',!on);if(!on)return;
+const k=T.drawn.length,done=k===T.n;
+$('#sSlots').innerHTML=Array.from({length:T.n},(_,i)=>{const c=CLANS.find(x=>x.id===T.drawn[i]);return c?`<div class="slot done" style="--c:${c.c}"><span class="ch">${c.ch}</span><span><b>Equipo ${i+1}</b>${c.n}</span></div>`:`<div class="slot"><span class="ch" style="color:#5A4A40">?</span><span><b>Equipo ${i+1}</b>Por sortear</span></div>`}).join('');
+$('#sNext').classList.toggle('hide',done);$('#sNext').textContent='Sortear para el Equipo '+(k+1);$('#sDoor').classList.toggle('hide',!done);
+if(!k)$('#sWheel').innerHTML='<div><div class="ch" style="color:var(--gold)">?</div><div class="nm">¿Qué clan os tocará?</div></div>';
+else{const c=CLANS.find(x=>x.id===T.drawn[k-1]);$('#sWheel').innerHTML=card(c,'Equipo '+k+': entrad en este clan en vuestro dispositivo.')}}
+document.querySelectorAll('#sSetup [data-n]').forEach(b=>b.onclick=()=>{T={n:+b.dataset.n,drawn:[]};saveT();drawSorteo()});
+let spinning=false;
+$('#sNext').onclick=()=>{if(spinning)return;const rest=CLANS.filter(c=>!T.drawn.includes(c.id));if(!rest.length)return;spinning=true;const pick=rest[Math.floor(Math.random()*rest.length)];let t=0,steps=18;
+const tick=()=>{const c=rest[t%rest.length];$('#sWheel').classList.remove('spin');void $('#sWheel').offsetWidth;$('#sWheel').classList.add('spin');$('#sWheel').innerHTML=card(c,'');tone([600+(t%5)*60],.05);t++;
+if(t<steps)setTimeout(tick,60+t*12);else{T.drawn.push(pick.id);saveT();spinning=false;win();drawSorteo()}};tick()};
+$('#sDoor').onclick=()=>show('door');
+$('#sTeam').onclick=()=>show('home');
+$('#sReset').onclick=()=>confirmBox('¿Repetir el sorteo desde el principio? Se borrarán los clanes asignados.',()=>{T={n:0,drawn:[]};saveT();drawSorteo()});
+
+buildHome();
+if(location.hash==='#reiniciar'){S={clan:null,seal:0,hints:6,hl:0,start:0,open:false};save();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+if(location.hash==='#puerta')show('door');else if(S.clan)show('game');else show('sorteo');
+window.addEventListener('hashchange',()=>{if(location.hash==='#puerta')show('door');if(location.hash==='#reiniciar')location.reload()});
+}
+</script>
+</body>
+</html>
